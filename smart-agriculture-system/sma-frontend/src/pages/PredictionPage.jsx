@@ -84,10 +84,10 @@ const PredictionPage = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Crop Type</label>
-              <input list="crop-list" value={form.crop_type} onChange={(e) => setForm({ ...form, crop_type: e.target.value.toLowerCase() })} required placeholder="Type or select a crop" className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-primary-500 outline-none" />
-              <datalist id="crop-list">
-                {cropTypes.map((c) => <option key={c} value={c.toLowerCase()} />)}
-              </datalist>
+              <select value={form.crop_type} onChange={(e) => setForm({ ...form, crop_type: e.target.value })} required className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+                <option value="">Select crop</option>
+                {cropTypes.map((c) => <option key={c} value={c.toLowerCase()}>{c}</option>)}
+              </select>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -150,12 +150,16 @@ const PredictionPage = () => {
 
               {/* Weather */}
               <div className="bg-white rounded-xl p-5 border border-gray-100">
-                <h4 className="text-sm font-semibold text-gray-700 mb-3">Weather Data Used</h4>
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="text-sm font-semibold text-gray-700">Weather Data Used</h4>
+                  <span className="text-xs text-gray-400">Source : Open-Meteo (live)</span>
+                </div>
                 <div className="flex gap-6 text-sm">
                   <span className="text-gray-600">🌡️ {result.temperature}°C</span>
                   <span className="text-gray-600">💧 {result.humidity}%</span>
-                  <span className="text-gray-600">🌧️ {result.rainfall}mm</span>
+                  <span className="text-gray-600">🌧️ {result.rainfall} mm/an</span>
                 </div>
+                <p className="text-xs text-gray-400 mt-2">Temp. & humidité en temps réel · Pluviométrie estimée sur les 30 derniers jours, annualisée</p>
               </div>
 
               {/* Recommendations */}
@@ -277,12 +281,16 @@ const PredictionPage = () => {
 
               {/* Weather */}
               <div className="bg-sky-50 rounded-xl p-4">
-                <h4 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2"><Droplets className="h-4 w-4 text-sky-500" /> Données météo utilisées</h4>
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="text-sm font-semibold text-gray-700 flex items-center gap-2"><Droplets className="h-4 w-4 text-sky-500" /> Données météo utilisées</h4>
+                  <span className="text-xs text-gray-400">Source : Open-Meteo</span>
+                </div>
                 <div className="flex gap-6 text-sm">
                   <span className="text-gray-700">🌡️ <strong>{selectedPrediction.temperature}°C</strong></span>
                   <span className="text-gray-700">💧 <strong>{selectedPrediction.humidity}%</strong> humidité</span>
-                  <span className="text-gray-700">🌧️ <strong>{selectedPrediction.rainfall} mm</strong> pluie</span>
+                  <span className="text-gray-700">🌧️ <strong>{selectedPrediction.rainfall} mm/an</strong> pluviométrie</span>
                 </div>
+                <p className="text-xs text-gray-400 mt-2">Temp. & humidité en temps réel · Pluviométrie estimée (30j annualisée)</p>
               </div>
 
               {/* Recommendations */}

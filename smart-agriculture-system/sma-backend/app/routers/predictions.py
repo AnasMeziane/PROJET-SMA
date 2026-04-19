@@ -12,7 +12,7 @@ from ..models.user import User
 from ..models.prediction import Prediction
 from ..models.recommendation import Recommendation
 from ..schemas.prediction import PredictionCreate, PredictionApiResponse
-from ..services.prediction_service import predict_yield
+from ..services.prediction_service import predict_yield, VALID_CROPS
 from ..services.weather_service import get_weather_data
 
 router = APIRouter(prefix="/predictions", tags=["Predictions"])
@@ -58,6 +58,14 @@ async def create_prediction(
     db: Session = Depends(get_db),
 ):
     """Run CropCareAI model on user inputs + weather data and save prediction."""
+    # 0. Validate crop type
+    crop_key = data.crop_type.lower().strip()
+    if crop_key not in VALID_CROPS:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=f"Culture '{data.crop_type}' non reconnue. Cultures supportées : {', '.join(sorted(VALID_CROPS))}",
+        )
+
     # 1. Fetch live weather data for the location
     weather = await get_weather_data(data.location)
     temperature = weather["temperature"]
